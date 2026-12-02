@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FleetTrack | Fleet Monitoring</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Leaflet map library -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">FleetTrack<span>.</span></div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a class="active" href="/">Dashboard</a>
+            <a href="#fleet">Live Fleet</a>
+            <a href="#alerts">Network Alerts</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            AWS IoT Connection
+            <small id="connection-status">Connecting...</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Fleet Monitoring Dashboard</h1>
+                <p>Real-time vehicle connectivity and GPS tracking</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="live-indicator">● LIVE</span>
+                <span id="last-updated">Waiting for data...</span>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Vehicles</p>
+                <h2 id="total-trucks">0</h2>
+                <span>Registered trucks</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Online Vehicles</p>
+                <h2 id="online-trucks">0</h2>
+                <span>Currently reporting</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Offline Vehicles</p>
+                <h2 id="offline-trucks">0</h2>
+                <span>Not recently reporting</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Speed</p>
+                <h2 id="average-speed">0</h2>
+                <span>km/h across reporting trucks</span>
+            </div>
+
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel map-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Live Fleet Location</h2>
+                        <p>Vehicle positions around Solapur</p>
+                    </div>
+                </div>
+
+                <div id="fleet-map"></div>
+            </div>
+
+            <div class="panel alerts-panel" id="alerts">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Network Alerts</h2>
+                        <p>Fleet connectivity updates</p>
+                    </div>
+                </div>
+
+                <div id="alert-list">
+                    <p class="empty-message">Waiting for vehicle updates...</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel fleet-panel" id="fleet">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Vehicle Details</h2>
+                    <p>Latest GPS and connectivity information</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Vehicle ID</th>
+                            <th>Latitude</th>
+                            <th>Longitude</th>
+                            <th>Speed</th>
+                            <th>Last Updated</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="truck-table">
+                        <tr>
+                            <td colspan="6">Waiting for GPS data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer>
+            FleetTrack Monitoring System | Powered by AWS IoT Core
+        </footer>
+
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
